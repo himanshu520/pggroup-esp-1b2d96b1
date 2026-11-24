@@ -20,13 +20,13 @@ function maskPhone(phone: string): string {
 }
 
 function getWhatsAppGatewayConfig(): { url: string; secret: string } {
-  const ACTIVE_FALLBACK_URL = "https://entire-starter-excluded-coalition.trycloudflare.com";
+  const PERMANENT_RENDER_GATEWAY_URL = "https://pg-whatsapp-gateway.onrender.com";
   const ACTIVE_FALLBACK_SECRET = "pg-group-esp-secret-2026";
 
   let url = (process.env.WHATSAPP_GATEWAY_URL || "").trim();
-  // Auto-heal expired or dead temporary trycloudflare URLs
-  if (!url || url.includes("paperbacks-residents-pottery-somerset")) {
-    url = ACTIVE_FALLBACK_URL;
+  // If not set or pointing to old temporary tunnel, point to permanent Render gateway
+  if (!url || url.includes("trycloudflare.com")) {
+    url = PERMANENT_RENDER_GATEWAY_URL;
   }
   const secret = (process.env.ESP_GATEWAY_SECRET || "").trim() || ACTIVE_FALLBACK_SECRET;
   return { url: url.replace(/\/+$/, ""), secret };
