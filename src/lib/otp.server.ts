@@ -71,8 +71,11 @@ export async function sendOtpEmail(to: string, code: string, name?: string) {
       return { success: true, messageId: info.messageId };
     } catch (secondaryErr: any) {
       console.error(`[OTP Email] Both SMTP endpoints failed:`, secondaryErr?.message || secondaryErr);
-      const finalMsg = secondaryErr?.message || primaryErr?.message || "Office 365 SMTP connection failed";
-      throw new Error(`Email delivery error: ${finalMsg}`);
+      const rawMsg = secondaryErr?.message || primaryErr?.message || "Office 365 SMTP connection failed";
+      if (rawMsg.includes("SmtpClientAuthentication is disabled") || rawMsg.includes("535 5.7.139")) {
+        throw new Error("Office 365 SMTP authentication is disabled for mailbox 'software.2040@pgel.in' by IT. Please select 'WhatsApp' to receive your OTP instantly, or enable Authenticated SMTP in M365 Admin Center.");
+      }
+      throw new Error(`Email delivery error: ${rawMsg}`);
     }
   }
 }
