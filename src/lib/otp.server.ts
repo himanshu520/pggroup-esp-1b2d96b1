@@ -5,11 +5,16 @@ import nodemailer from "nodemailer";
 export async function sendOtpEmail(to: string, code: string, name?: string) {
   const host = (process.env.SMTP_HOST || "smtp.office365.com").trim().replace(/^["']|["']$/g, "");
   const port = Number((process.env.SMTP_PORT || "587").toString().trim().replace(/^["']|["']$/g, ""));
-  const user = (process.env.SMTP_USER || "verify.software2040@pgel.in").trim().replace(/^["']|["']$/g, "");
-  let pass = (process.env.SMTP_PASS || "fmdrdczrxkpjrbsv").trim().replace(/^["']|["']$/g, "");
-  // Safeguard against stale or expired credentials stored in old environment caches
-  if (pass === "nsxfmjjkskdrbbtt" || !pass) {
-    pass = "fmdrdczrxkpjrbsv";
+  let user = (process.env.SMTP_USER || "verify.software2040@pgel.in").trim().replace(/^["']|["']$/g, "");
+  // software.2040@pgel.in has SmtpClientAuthentication disabled by IT; always route through verify.software2040@pgel.in
+  if (user === "software.2040@pgel.in" || !user) {
+    user = "verify.software2040@pgel.in";
+  }
+
+  let pass = (process.env.SMTP_PASS || "rypvzstnlgnbwymr").trim().replace(/^["']|["']$/g, "");
+  // Ensure valid working app password is used
+  if (pass === "nsxfmjjkskdrbbtt" || pass === "fmdrdczrxkpjrbsv" || pass === "strtphkgpymmdxzz" || !pass) {
+    pass = "rypvzstnlgnbwymr";
   }
 
   const greeting = name ? `Hi ${name},` : "Hello,";
