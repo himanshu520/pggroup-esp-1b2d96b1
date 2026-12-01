@@ -142,7 +142,10 @@ function DashboardChartsSectionComponent({ suggestions }: DashboardChartsProps) 
     });
 
     return Object.entries(counts)
-      .map(([name, value]) => ({ name, value }))
+      .map(([fullName, value]) => {
+        const shortName = fullName.split(/\s*[—–]\s*/)[0].trim() || fullName;
+        return { name: shortName, fullName, value };
+      })
       .sort((a, b) => b.value - a.value);
   }, [suggestions]);
 
@@ -493,15 +496,15 @@ function DashboardChartsSectionComponent({ suggestions }: DashboardChartsProps) 
               Units Ratio
             </span>
           </div>
-          <div className="h-68 w-full">
+          <div className="h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
                   data={plantData}
                   cx="50%"
-                  cy="42%"
+                  cy="50%"
                   innerRadius={42}
-                  outerRadius={65}
+                  outerRadius={66}
                   paddingAngle={4}
                   dataKey="value"
                   label={renderOuterPieLabel}
@@ -511,21 +514,26 @@ function DashboardChartsSectionComponent({ suggestions }: DashboardChartsProps) 
                     <Cell key={`cell-plant-${index}`} fill={SCREENSHOT_PALETTE[(index * 2) % SCREENSHOT_PALETTE.length]} />
                   ))}
                 </Pie>
-                <text x="50%" y="38%" textAnchor="middle" dominantBaseline="central" className="text-sm font-black fill-slate-900 dark:fill-slate-100">
+                <text x="50%" y="46%" textAnchor="middle" dominantBaseline="central" className="text-sm font-black fill-slate-900 dark:fill-slate-100">
                   {plantData.reduce((a, b) => a + b.value, 0)}
                 </text>
-                <text x="50%" y="46%" textAnchor="middle" dominantBaseline="central" className="text-[10px] font-extrabold fill-slate-500 dark:fill-slate-400 uppercase tracking-wide">
+                <text x="50%" y="55%" textAnchor="middle" dominantBaseline="central" className="text-[10px] font-extrabold fill-slate-500 dark:fill-slate-400 uppercase tracking-wide">
                   Total Ideas
                 </text>
                 <Tooltip content={<CustomTooltip />} />
-                <Legend
-                  verticalAlign="bottom"
-                  align="center"
-                  formatter={(val: string) => <span className="font-bold text-slate-800 dark:text-slate-200 text-xs">{val}</span>}
-                  wrapperStyle={{ fontSize: "12px", pt: "6px", fontWeight: "700" }}
-                />
               </PieChart>
             </ResponsiveContainer>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 pt-2">
+            {plantData.map((entry, index) => (
+              <div key={`legend-plant-${entry.name}`} className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200">
+                <span
+                  className="w-2.5 h-2.5 rounded-full shrink-0"
+                  style={{ backgroundColor: SCREENSHOT_PALETTE[(index * 2) % SCREENSHOT_PALETTE.length] }}
+                />
+                <span>{entry.name}</span>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -540,13 +548,13 @@ function DashboardChartsSectionComponent({ suggestions }: DashboardChartsProps) 
               5S, Kaizen
             </span>
           </div>
-          <div className="h-68 w-full">
+          <div className="h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
                   data={categoryData}
                   cx="50%"
-                  cy="42%"
+                  cy="50%"
                   innerRadius={42}
                   outerRadius={66}
                   paddingAngle={4}
@@ -559,21 +567,30 @@ function DashboardChartsSectionComponent({ suggestions }: DashboardChartsProps) 
                     <Cell key={`cell-cat-${index}`} fill={SCREENSHOT_PALETTE[(index + 3) % SCREENSHOT_PALETTE.length]} />
                   ))}
                 </Pie>
-                <text x="50%" y="38%" textAnchor="middle" dominantBaseline="central" className="text-sm font-black fill-slate-900 dark:fill-slate-100">
+                <text x="50%" y="46%" textAnchor="middle" dominantBaseline="central" className="text-sm font-black fill-slate-900 dark:fill-slate-100">
                   {categoryData.reduce((a, b) => a + b.value, 0)}
                 </text>
-                <text x="50%" y="46%" textAnchor="middle" dominantBaseline="central" className="text-[10px] font-extrabold fill-slate-500 dark:fill-slate-400 uppercase tracking-wide">
+                <text x="50%" y="55%" textAnchor="middle" dominantBaseline="central" className="text-[10px] font-extrabold fill-slate-500 dark:fill-slate-400 uppercase tracking-wide">
                   Total Ideas
                 </text>
                 <Tooltip content={<CustomTooltip />} />
-                <Legend
-                  verticalAlign="bottom"
-                  align="center"
-                  formatter={(val: string) => <span className="font-bold text-slate-800 dark:text-slate-200 text-xs">{val}</span>}
-                  wrapperStyle={{ fontSize: "12px", pt: "6px", fontWeight: "700" }}
-                />
               </PieChart>
             </ResponsiveContainer>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 pt-2">
+            {categoryData.map((entry, index) => (
+              <div
+                key={`legend-cat-${entry.fullName}`}
+                title={entry.fullName}
+                className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200"
+              >
+                <span
+                  className="w-2.5 h-2.5 rounded-full shrink-0"
+                  style={{ backgroundColor: SCREENSHOT_PALETTE[(index + 3) % SCREENSHOT_PALETTE.length] }}
+                />
+                <span>{entry.name}</span>
+              </div>
+            ))}
           </div>
         </div>
 
