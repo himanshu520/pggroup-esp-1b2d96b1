@@ -466,6 +466,13 @@ export const startEmployeeOtp = createServerFn({ method: "POST" })
               retry_after: retryAfter,
             };
           }
+          if ((result as any)?.data?.provider === "MOCK") {
+            console.error("[Employee OTP] WhatsApp Gateway is in MOCK mode (Linked Device disconnected).");
+            return {
+              ok: false as const,
+              error: "WhatsApp sender is currently disconnected on the gateway. Please re-link WhatsApp on the gateway dashboard or use Email OTP.",
+            };
+          }
           console.log(`[Employee OTP] WhatsApp OTP sent via Central Gateway to ${maskPhone(normalizedMobile)}`);
           return {
             ok: true as const,
