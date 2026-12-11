@@ -593,9 +593,9 @@ function KPICardsSectionComponent({
                 <div className="w-full h-full flex items-center justify-center">
                   <QRCodeSVG
                     value={employeePortalUrl}
-                    size={80}
+                    size={84}
                     level="M"
-                    fgColor="#0f172a"
+                    fgColor="#000000"
                     bgColor="#ffffff"
                     includeMargin={true}
                     className="w-full h-full max-h-[76px] aspect-square object-contain"
@@ -701,43 +701,43 @@ function KPICardsSectionComponent({
 
       {/* Employee Portal QR Code Dialog */}
       <Dialog open={isQrModalOpen} onOpenChange={setIsQrModalOpen}>
-        <DialogContent className="max-w-md p-6 bg-white dark:bg-slate-900 border border-border shadow-xl rounded-2xl">
-          <DialogHeader className="text-center sm:text-center pb-2">
-            <div className="mx-auto w-12 h-12 rounded-full bg-cyan-100 dark:bg-cyan-950/80 text-cyan-600 flex items-center justify-center mb-2">
-              <QrCodeIcon className="w-6 h-6" />
+        <DialogContent className="w-[calc(100vw-2rem)] max-w-sm p-4 sm:p-5 max-h-[90vh] overflow-y-auto bg-white dark:bg-slate-900 border border-border shadow-xl rounded-2xl">
+          <DialogHeader className="text-center sm:text-center pb-1 space-y-1">
+            <div className="mx-auto w-9 h-9 rounded-full bg-cyan-100 dark:bg-cyan-950/80 text-cyan-600 flex items-center justify-center">
+              <QrCodeIcon className="w-5 h-5" />
             </div>
-            <DialogTitle className="text-lg font-black text-foreground">
+            <DialogTitle className="text-base font-black text-foreground">
               Employee Suggestion Portal QR
             </DialogTitle>
-            <DialogDescription className="text-xs text-muted-foreground">
-              Scan with any mobile camera, WhatsApp or Google Lens to instantly open the employee suggestion page.
+            <DialogDescription className="text-[11px] text-muted-foreground leading-snug">
+              Scan with mobile camera, WhatsApp or Google Lens to open the suggestion portal.
             </DialogDescription>
           </DialogHeader>
 
-          <div className="flex flex-col items-center justify-center py-3">
-            {/* High-Resolution QR Card */}
-            <div className="relative p-4 bg-white rounded-2xl border-2 border-cyan-500/30 shadow-lg flex flex-col items-center">
-              <div className="mb-2 text-[11px] font-black tracking-wider text-slate-700 uppercase">
+          <div className="flex flex-col items-center justify-center py-1.5">
+            {/* High-Resolution QR Card with 4-module quiet zone */}
+            <div className="relative p-3 bg-white rounded-xl border-2 border-cyan-500/30 shadow-md flex flex-col items-center">
+              <div className="mb-1 text-[10px] font-black tracking-wider text-slate-700 uppercase">
                 PG Group • ESP
               </div>
               <QRCodeSVG
                 value={employeePortalUrl}
-                size={220}
+                size={172}
                 level="M"
-                fgColor="#0f172a"
+                fgColor="#000000"
                 bgColor="#ffffff"
-                includeMargin={false}
-                className="rounded-lg"
+                includeMargin={true}
+                className="rounded-md"
               />
-              <div className="mt-2.5 flex items-center gap-1.5 text-[11px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <div className="mt-1.5 flex items-center gap-1.5 text-[10px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 Live Employee Form
               </div>
             </div>
 
             {/* Direct URL Box */}
-            <div className="w-full mt-4 p-2 bg-muted/60 dark:bg-slate-800/60 rounded-lg border border-border/80 flex items-center justify-between gap-2">
-              <span className="text-xs font-mono text-muted-foreground truncate select-all px-1">
+            <div className="w-full mt-3 p-1.5 bg-muted/60 dark:bg-slate-800/60 rounded-lg border border-border/80 flex items-center justify-between gap-2">
+              <span className="text-[11px] font-mono text-muted-foreground truncate select-all px-1">
                 {employeePortalUrl}
               </span>
               <Button
@@ -752,7 +752,7 @@ function KPICardsSectionComponent({
             </div>
 
             {/* Hindi Instruction */}
-            <p className="mt-3 text-[11px] text-center text-muted-foreground font-medium">
+            <p className="mt-2 text-[11px] text-center text-muted-foreground font-medium leading-snug">
               कर्मचारी अपने फोन के कैमरे से स्कैन करके बिना किसी ऐप के सीधा सुझाव सबमिट कर सकते हैं।
             </p>
           </div>
@@ -761,16 +761,16 @@ function KPICardsSectionComponent({
             <Button
               variant="outline"
               onClick={handlePrintQr}
-              className="flex-1 h-9 text-xs font-bold gap-1.5"
+              className="flex-1 h-8 text-xs font-bold gap-1.5"
             >
-              <Printer className="w-4 h-4" /> Print QR Poster
+              <Printer className="w-3.5 h-3.5" /> Print QR Poster
             </Button>
             <Button
               asChild
-              className="flex-1 h-9 text-xs font-bold gap-1.5 bg-cyan-600 hover:bg-cyan-700 text-white"
+              className="flex-1 h-8 text-xs font-bold gap-1.5 bg-cyan-600 hover:bg-cyan-700 text-white"
             >
               <a href={employeePortalUrl} target="_blank" rel="noopener noreferrer">
-                <ExternalLink className="w-4 h-4" /> Open Portal
+                <ExternalLink className="w-3.5 h-3.5" /> Open Portal
               </a>
             </Button>
           </div>

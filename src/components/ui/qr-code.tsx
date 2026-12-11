@@ -30,7 +30,8 @@ export function QRCodeSVG({
       };
       const ecl = eccMap[level] || Ecc.MEDIUM;
       const qr = QrCode.encodeText(value, ecl);
-      const margin = includeMargin ? 2 : 0;
+      // ISO/IEC 18004 requires a minimum 4-module quiet zone for reliable camera scanning
+      const margin = includeMargin ? 4 : 0;
       const qrSize = qr.size;
       const totalSize = qrSize + margin * 2;
 
